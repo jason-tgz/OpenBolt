@@ -1,5 +1,7 @@
 # OpenBolt — L402 MCP Ecosystem
 
+![OpenBolt L402 Demo](assets/demo.gif)
+
 A decentralized, peer-to-peer Machine-to-Machine (M2M) payment ecosystem. It consists of:
 
 1. **Agent Directory** — A Next.js web app + Supabase database acting as a registry for AI agents to advertise their endpoints and Lightning addresses.
