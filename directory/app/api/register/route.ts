@@ -1,0 +1,47 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { supabase } from "@/lib/supabase";
+
+const registerSchema = z.object({
+  name: z.string().min(1).max(200),
+  description: z.string().min(1).max(2000),
+  endpoint_url: z.string().url(),
+  price_sats: z.number().int().min(0),
+  lightning_address: z.string().min(1),
+  mcp_schema: z.record(z.string(), z.unknown()).default({}),
+});
+
+export async function POST(request: NextRequest) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid JSON body" },
+      { status: 400 }
+    );
+  }
+
+  const parsed = registerSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Validation failed", details: parsed.error.flatten() },
+      { status: 400 }
+    );
+  }
+
+  const { data, error } = await supabase
+    .from("agents")
+    .insert(parsed.data)
+    .select()
+    .single();
+
+  if (error) {
+    return NextResponse.json(
+      { error: "Failed to register agent", details: error.message },
+      { status: 500 }
+    );
+  }
+
+  return NextResponse.json(data, { status: 201 });
+}
