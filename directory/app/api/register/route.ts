@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 
 const registerSchema = z.object({
   name: z.string().min(1).max(200),
@@ -30,18 +30,26 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { data, error } = await supabase
-    .from("agents")
-    .insert(parsed.data)
-    .select()
-    .single();
+  try {
+    const { data, error } = await getSupabase()
+      .from("agents")
+      .insert(parsed.data)
+      .select()
+      .single();
 
-  if (error) {
+    if (error) {
+      return NextResponse.json(
+        { error: "Failed to register agent", details: error.message },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(data, { status: 201 });
+  } catch (e) {
+    const message = e instanceof Error ? e.message : "Unknown error";
     return NextResponse.json(
-      { error: "Failed to register agent", details: error.message },
-      { status: 500 }
+      { error: "Service unavailable", details: message },
+      { status: 503 }
     );
   }
-
-  return NextResponse.json(data, { status: 201 });
 }

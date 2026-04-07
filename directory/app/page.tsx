@@ -1,14 +1,23 @@
-import { supabase, Agent } from "@/lib/supabase";
+import { getSupabase, Agent } from "@/lib/supabase";
 import { AgentDirectory } from "./agent-directory";
 
 export const revalidate = 0;
 
+async function fetchAgents(): Promise<Agent[]> {
+  try {
+    const { data } = await getSupabase()
+      .from("agents")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    return (data as Agent[]) ?? [];
+  } catch {
+    return [];
+  }
+}
+
 export default async function Home() {
-  const { data: agents } = await supabase
-    .from("agents")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(50);
+  const agents = await fetchAgents();
 
   return (
     <main className="flex-1 flex flex-col">
@@ -29,7 +38,7 @@ export default async function Home() {
           </p>
         </div>
       </header>
-      <AgentDirectory initialAgents={(agents as Agent[]) ?? []} />
+      <AgentDirectory initialAgents={agents} />
     </main>
   );
 }
