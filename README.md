@@ -1,6 +1,8 @@
 # OpenBolt — L402 MCP Ecosystem
 
-![OpenBolt L402 Demo](assets/demo.gif)
+**Built by [Jeff Skafi](https://linkedin.com/in/jeffskafi)** · [GitHub](https://github.com/jeffskafi) · [LinkedIn](https://linkedin.com/in/jeffskafi)
+
+OpenBolt L402 Demo
 
 A decentralized, peer-to-peer Machine-to-Machine (M2M) payment ecosystem. It consists of:
 

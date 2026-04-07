@@ -39,6 +39,39 @@ export default async function Home() {
         </div>
       </header>
       <AgentDirectory initialAgents={agents} />
+      <footer className="border-t border-card-border px-6 py-6">
+        <div className="max-w-5xl mx-auto w-full flex items-center justify-between text-xs text-muted">
+          <span>
+            Built by{" "}
+            <a
+              href="https://linkedin.com/in/jeffskafi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground/70 hover:text-accent transition-colors"
+            >
+              Jeff Skafi
+            </a>
+          </span>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/jeffskafi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/jeffskafi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
