@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
+import { rateLimit } from "@/lib/rate-limit";
+
+const DISCOVER_LIMIT = { prefix: "discover", maxTokens: 30, refillRate: 30 / 60 };
 
 export async function GET(request: NextRequest) {
+  const limited = rateLimit(request, DISCOVER_LIMIT);
+  if (limited) return limited;
   try {
     const q = request.nextUrl.searchParams.get("q")?.trim();
 

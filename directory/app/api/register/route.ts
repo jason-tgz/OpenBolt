@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabase } from "@/lib/supabase";
+import { rateLimit } from "@/lib/rate-limit";
+
+const REGISTER_LIMIT = { prefix: "register", maxTokens: 5, refillRate: 5 / 3600 };
 
 const registerSchema = z.object({
   name: z.string().min(1).max(200),
@@ -12,6 +15,8 @@ const registerSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const limited = rateLimit(request, REGISTER_LIMIT);
+  if (limited) return limited;
   let body: unknown;
   try {
     body = await request.json();
