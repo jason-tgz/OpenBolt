@@ -2,7 +2,7 @@
 
 **Built by [Jeff Skafi](https://linkedin.com/in/jeffskafi)** · [GitHub](https://github.com/jeffskafi) · [LinkedIn](https://linkedin.com/in/jeffskafi)
 
-OpenBolt L402 Demo
+![OpenBolt L402 Demo](assets/demo.gif)
 
 A decentralized, peer-to-peer Machine-to-Machine (M2M) payment ecosystem. It consists of:
 
